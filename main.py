@@ -7,17 +7,20 @@ import time
 import os
 import sys
 from datetime import datetime
+from dotenv import load_dotenv
 from weight_sensor import WeightSensor
 from pir_sensor import PIRSensor
 from motor_controller import MotorController
 from line_notifier import LineNotifier
 from line_webhook import LineWebhookServer
 
+load_dotenv()
+
 # ===== 設定 =====
-# LINE設定
-CHANNEL_ACCESS_TOKEN = "REDACTED_TOKEN"
-CHANNEL_SECRET = "REDACTED_SECRET"  # LINEのチャネルシークレットを設定
-USER_ID = "REDACTED_USER_ID"
+# LINE設定（.env ファイルから読み込む）
+CHANNEL_ACCESS_TOKEN = os.environ["LINE_CHANNEL_ACCESS_TOKEN"]
+CHANNEL_SECRET = os.environ["LINE_CHANNEL_SECRET"]
+USER_ID = os.environ["LINE_USER_ID"]
 
 # センサー設定
 HX711_DOUT_PIN = 5
